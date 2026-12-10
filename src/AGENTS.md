@@ -7,3 +7,4 @@
 - #erleben `si-*` editorial space index: one active space, CSS clip-path photo reveal and grid-rows accordion, no timers or rotation, off under reduced motion.
 - #reiseinfo `stay-guide-*` stage: dark forest shell with photo layers, a tablist rail and stacked tabpanels sharing one grid cell, so every chapter text stays in the prerendered HTML and the height never jumps; selection is click/keys/swipe only.
 - Amenities render as the `amen-*` bento (shared by home and rooms page); items at index 0 and 5 are the dark feature tiles, so keep item order identical across languages.
+- #umgebung `nearby-*`: distances come only from pages.distances.items; "m" values become stat tiles, others a bar list scaled to the largest value; no bearings, routes or walking times are implied.

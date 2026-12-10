@@ -1781,3 +1781,77 @@
   .amen-ghost { width: 7rem; height: 7rem; }
   .amen-card.is-feature .amen-ghost { width: 10rem; height: 10rem; }
 }
+/* Surroundings (#umgebung, .nearby-*): photo postcard + distance board. */
+.nearby-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 1rem; }
+.nearby-card { position: relative; isolation: isolate; display: flex; min-height: 44rem; flex-direction: column; justify-content: space-between; overflow: hidden; padding: 1.75rem; border: 1px solid color-mix(in oklab, var(--gold) 30%, transparent); border-radius: 2.25rem; background: var(--overlay); color: var(--primary-foreground); box-shadow: 0 60px 100px -60px color-mix(in oklab, var(--forest) 90%, transparent); }
+.nearby-card-photo { position: absolute; inset: -2rem; z-index: -2; }
+.nearby-card-photo img { transition: transform 1.6s var(--motion-ease); }
+.nearby-card-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, color-mix(in oklab, var(--overlay) 55%, transparent) 0%, transparent 30%, color-mix(in oklab, var(--forest) 35%, transparent) 55%, color-mix(in oklab, var(--forest) 94%, transparent) 100%); }
+.nearby-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.nearby-pill { display: inline-flex; align-items: center; gap: .5rem; padding: .55rem .95rem; border: 1px solid color-mix(in oklab, var(--primary-foreground) 28%, transparent); border-radius: 999px; background: color-mix(in oklab, var(--overlay) 26%, transparent); backdrop-filter: blur(12px); font-size: .62rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+.nearby-pill svg { color: var(--gold); }
+.nearby-compass { display: grid; width: 4.5rem; height: 4.5rem; place-items: center; border: 1px solid color-mix(in oklab, var(--primary-foreground) 28%, transparent); border-radius: 50%; background: color-mix(in oklab, var(--overlay) 26%, transparent); backdrop-filter: blur(12px); color: var(--gold); box-shadow: 0 0 0 .6rem color-mix(in oklab, var(--primary-foreground) 5%, transparent); }
+.nearby-compass svg { width: 2.2rem; height: 2.2rem; }
+.nearby-card-copy h3 { color: var(--primary-foreground); font-size: clamp(3.4rem, 6.2vw, 6.4rem); line-height: .9; letter-spacing: -.03em; text-shadow: 0 4px 30px var(--overlay); }
+.nearby-card-copy h3 i { color: var(--gold); }
+.nearby-address { margin-top: 1rem; color: color-mix(in oklab, var(--primary-foreground) 80%, transparent); font-size: .85rem; letter-spacing: .02em; }
+.nearby-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
+.nearby-tags li { padding: .45rem .9rem; border: 1px solid color-mix(in oklab, var(--gold) 40%, transparent); border-radius: 999px; background: color-mix(in oklab, var(--primary-foreground) 8%, transparent); backdrop-filter: blur(10px); font-size: .72rem; font-weight: 600; letter-spacing: .04em; }
+.nearby-more { margin-top: 1.75rem; }
+.nearby-board { display: grid; min-width: 0; align-content: stretch; gap: 1rem; grid-template-rows: auto 1fr auto; }
+.nearby-near { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.nearby-tile { position: relative; isolation: isolate; min-width: 0; overflow: hidden; padding: 1.25rem 1.25rem 1.35rem; border: 1px solid var(--border); border-radius: 1.6rem; background: linear-gradient(160deg, var(--card), color-mix(in oklab, var(--card) 78%, var(--sand))); box-shadow: 0 18px 40px -32px color-mix(in oklab, var(--foreground) 55%, transparent); transition: transform .55s var(--motion-ease), border-color .4s, box-shadow .55s; }
+.nearby-tile::after { content: ""; position: absolute; right: -2.5rem; top: -2.5rem; z-index: -1; width: 7rem; height: 7rem; border: 1px solid color-mix(in oklab, var(--accent) 22%, transparent); border-radius: 50%; box-shadow: 0 0 0 1.2rem color-mix(in oklab, var(--accent) 4%, transparent); transition: transform .9s var(--motion-ease); }
+.nearby-tile-num { color: var(--accent); font-family: var(--font-serif); font-size: .9rem; font-style: italic; }
+.nearby-tile-value { margin-top: 1.5rem; color: var(--primary); font-family: var(--font-display); font-size: clamp(2.8rem, 4.4vw, 4.4rem); line-height: .85; letter-spacing: -.03em; }
+.nearby-tile-value small, .nearby-row dd small { margin-left: .2em; color: var(--accent); font-family: var(--font-serif); font-size: .4em; font-style: italic; letter-spacing: 0; }
+.nearby-tile-name { margin-top: .9rem; font-size: .8rem; font-weight: 600; line-height: 1.35; }
+.nearby-far { padding: 1.5rem 1.6rem; border: 1px solid var(--border); border-radius: 1.6rem; background: color-mix(in oklab, var(--card) 88%, transparent); box-shadow: 0 18px 40px -32px color-mix(in oklab, var(--foreground) 55%, transparent); backdrop-filter: blur(12px); }
+.nearby-far-label { display: flex; align-items: center; gap: .7rem; color: var(--accent); font-size: .64rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; }
+.nearby-far-label::before { content: ""; width: 2rem; height: 1px; background: var(--accent); }
+.nearby-far dl { margin-top: .6rem; }
+.nearby-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: .15rem 1rem; padding-block: .8rem; }
+.nearby-row dt { font-size: .9rem; font-weight: 500; transition: color .3s, transform .45s var(--motion-ease); }
+.nearby-row dd { color: var(--primary); font-family: var(--font-display); font-size: 2rem; line-height: 1; }
+.nearby-bar { grid-column: 1 / -1; height: 3px; margin-top: .45rem; overflow: hidden; border-radius: 3px; background: color-mix(in oklab, var(--accent) 13%, transparent); }
+.nearby-bar > span { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--primary), var(--accent)); transform-origin: left; }
+.nearby-note { margin-top: .9rem; color: var(--muted-foreground); font-size: .72rem; line-height: 1.6; }
+.nearby-official { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .9rem 1.25rem; padding: 1.1rem 1.4rem; border: 1px solid color-mix(in oklab, var(--gold) 30%, transparent); border-radius: 1.6rem; background: linear-gradient(150deg, color-mix(in oklab, var(--forest) 86%, var(--action)), var(--forest)); color: var(--forest-foreground); }
+.nearby-official > p { font-size: .78rem; font-weight: 600; }
+.nearby-official > div { display: flex; flex-wrap: wrap; gap: .5rem; }
+.nearby-official a { display: inline-flex; align-items: center; gap: .4rem; padding: .5rem .9rem; border: 1px solid color-mix(in oklab, var(--forest-foreground) 22%, transparent); border-radius: 999px; font-size: .75rem; font-weight: 600; transition: background .3s, color .3s, border-color .3s, transform .4s var(--motion-ease); }
+.nearby-official a svg { width: .85rem; height: .85rem; color: var(--gold); transition: transform .4s var(--motion-ease), color .3s; }
+.nearby-official a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+@keyframes nearby-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: no-preference) {
+  .nearby-compass svg { animation: nearby-spin 40s linear infinite; }
+  @supports (animation-timeline: view()) {
+    .nearby-bar > span { animation: line-grow linear both; animation-timeline: view(); animation-range: entry 5% cover 35%; }
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .nearby-card:hover .nearby-card-photo img { transform: scale(1.06); }
+  .nearby-tile:hover { transform: translateY(-6px); border-color: color-mix(in oklab, var(--accent) 50%, transparent); box-shadow: 0 34px 54px -34px color-mix(in oklab, var(--accent) 80%, transparent); }
+  .nearby-tile:hover::after { transform: scale(1.35); }
+  .nearby-row:hover dt { color: var(--accent); transform: translateX(.35rem); }
+  .nearby-official a:hover { border-color: var(--gold); background: var(--gold); color: var(--forest); transform: translateY(-2px); }
+  .nearby-official a:hover svg { color: var(--forest); transform: translate(2px, -2px); }
+}
+@media (max-width: 1023px) {
+  .nearby-grid { grid-template-columns: minmax(0, 1fr); }
+  .nearby-card { min-height: 32rem; }
+}
+@media (max-width: 639px) {
+  .nearby-grid, .nearby-board { gap: .65rem; }
+  .nearby-card { min-height: 27rem; padding: 1.15rem; border-radius: 1.6rem; }
+  .nearby-compass { width: 3.4rem; height: 3.4rem; }
+  .nearby-compass svg { width: 1.7rem; height: 1.7rem; }
+  .nearby-more { width: 100%; }
+  .nearby-near { gap: .5rem; }
+  .nearby-tile { padding: .9rem .8rem 1rem; border-radius: 1.2rem; }
+  .nearby-tile-value { margin-top: 1rem; font-size: 2.3rem; }
+  .nearby-tile-name { font-size: .72rem; }
+  .nearby-far { padding: 1.2rem 1.1rem; border-radius: 1.25rem; }
+  .nearby-row dd { font-size: 1.7rem; }
+  .nearby-official { padding: 1rem 1.1rem; border-radius: 1.25rem; }
+}

@@ -1,11 +1,12 @@
 import type { CSSProperties, KeyboardEvent, PointerEvent as ReactPointerEvent, ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Bath, Car, Check, MapPin, Plane, ReceiptText, Users, Utensils } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Bath, Car, Check, Compass, MapPin, Plane, ReceiptText, Users, Utensils } from "lucide-react";
 import { COPY } from "@/lib/content";
 import { PATHS, type Lang } from "@/lib/i18n";
 import { photo } from "@/lib/gallery";
-import { BookingLink, Photo, SectionHead, btn } from "@/components/haus/ui";
+import { FULL_ADDRESS } from "@/lib/site";
+import { BookingLink, Photo, btn } from "@/components/haus/ui";
 
 /** Homepage spaces: sibling of the "Das Gästehaus" bento (dark signature card, tilt tiles) with a revealing photo; user-selected, no timers. */
 export function StayExperience({ lang }: { lang: Lang }) {
@@ -228,25 +229,77 @@ export function StayGuide({ lang, children }: { lang: Lang; children?: ReactNode
   );
 }
 
+const parseDistance = (text: string) => {
+  const m = /^([\d.,]+)\s*(\S+)$/.exec(text.trim());
+  return { value: m?.[1] ?? text, unit: m?.[2] ?? "", n: Number((m?.[1] ?? "0").replace(",", ".")) };
+};
+
+/** Surroundings: photo postcard + distance board; metre distances are stat tiles, kilometre distances a proportional bar list (values only from content.ts). */
 export function NearbyPlaces({ lang }: { lang: Lang }) {
   const c = COPY[lang];
-  const items = c.pages.distances.items;
+  const all = c.pages.distances.items.map(([name, distance]) => ({ name, ...parseDistance(distance) }));
+  const near = all.filter(d => d.unit === "m");
+  const far = all.filter(d => d.unit !== "m");
+  const max = Math.max(1, ...far.map(d => d.n));
+  const words = c.boutique.region.split(" ");
   return (
-    <section id="umgebung" className="editorial-section container-page">
-      <div className="reveal grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end"><SectionHead label={c.location.label} title={c.boutique.region}><p>{c.location.text}</p></SectionHead><Link to={PATHS.location[lang]} className={btn("outline")}>{c.location.more}<ArrowRight className="size-4" /></Link></div>
-      <div className="mt-12 grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
-        <div className="reveal relative isolate flex min-h-[440px] flex-col justify-end overflow-hidden p-7 text-primary-foreground sm:p-10">
-          <div className="absolute inset-0 -z-20"><Photo img={photo("garden-01")} alt={c.garden.imgAlt} className="parallax" /></div>
-          <div className="absolute inset-0 -z-10 bg-linear-to-t from-overlay/90 via-overlay/35 to-transparent" />
-          <MapPin className="size-8 text-primary-foreground" /><p className="mt-5 eyebrow !text-primary-foreground">Schwäbische Alb</p><h3 className="mt-3 text-5xl">Gammertingen.</h3><p className="mt-4 text-sm">{c.stayGuide.activities}</p>
+    <section id="umgebung" className="nearby-stage editorial-section container-page">
+      <div className="reveal grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)] lg:items-end lg:gap-12">
+        <div>
+          <p className="eyebrow">{c.location.label}</p>
+          <h2 className="editorial-title mt-5">{words.slice(0, -2).join(" ")} <em className="text-accent">{words.slice(-2).join(" ")}</em></h2>
         </div>
-        <div className="reveal border-y py-7 sm:py-10 lg:pl-10">
-          <p className="eyebrow">{c.pages.distances.title}</p>
-          <dl className="mt-5 divide-y">{items.filter((_, i) => [0,1,2,6].includes(i)).map(([name, distance]) => <div key={name} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 py-5"><dt className="text-sm">{name}</dt><dd className="font-display text-4xl text-primary">{distance}</dd></div>)}</dl>
-          <p className="mt-4 text-xs leading-relaxed text-muted-foreground">{c.stayGuide.nearbyNote}</p><p className="mt-6 text-xs font-medium">{c.boutique.official}</p><div className="mt-3 flex flex-wrap gap-x-5 gap-y-3 text-xs underline underline-offset-4"><a href="https://www.gammertingen.de/" target="_blank" rel="noopener noreferrer">Gammertingen</a><a href="https://www.laucherttal.de/" target="_blank" rel="noopener noreferrer">Laucherttal</a><a href="https://www.schwaebischealb.de/" target="_blank" rel="noopener noreferrer">Schwäbische Alb</a></div>
+        <p className="text-lg leading-relaxed text-muted-foreground lg:pb-3">{c.location.text}</p>
+      </div>
+      <div className="nearby-grid mt-12">
+        <div className="nearby-card reveal">
+          <div className="nearby-card-photo photo-depth" data-speed="0.4"><Photo img={photo("garden-01")} alt={c.garden.imgAlt} /></div>
+          <div aria-hidden className="nearby-card-shade" />
+          <div className="nearby-card-top">
+            <span className="nearby-pill"><MapPin aria-hidden className="size-3.5" />Schwäbische Alb</span>
+            <span aria-hidden className="nearby-compass"><Compass strokeWidth={1.1} /></span>
+          </div>
+          <div className="nearby-card-copy">
+            <h3>Gammertingen<i>.</i></h3>
+            <p className="nearby-address">{FULL_ADDRESS}</p>
+            <ul className="nearby-tags">{c.stayGuide.activities.split(" · ").map(tag => <li key={tag}>{tag}</li>)}</ul>
+            <Link to={PATHS.location[lang]} className={`${btn("light")} nearby-more`}>{c.location.more}<ArrowRight className="size-4" /></Link>
+          </div>
+        </div>
+
+        <div className="nearby-board">
+          <div className="nearby-near">
+            {near.map((d, i) => (
+              <div key={d.name} className="nearby-tile reveal">
+                <span aria-hidden className="nearby-tile-num">0{i + 1}</span>
+                <p className="nearby-tile-value">{d.value}<small>{d.unit}</small></p>
+                <p className="nearby-tile-name">{d.name}</p>
+              </div>
+            ))}
+          </div>
+          <div className="nearby-far reveal">
+            <p className="nearby-far-label">{c.pages.distances.title}</p>
+            <dl>
+              {far.map(d => (
+                <div key={d.name} className="nearby-row">
+                  <dt>{d.name}</dt>
+                  <dd>{d.value}<small>{d.unit}</small></dd>
+                  <span aria-hidden className="nearby-bar"><span style={{ width: `${(d.n / max) * 100}%` }} /></span>
+                </div>
+              ))}
+            </dl>
+            <p className="nearby-note">{c.stayGuide.nearbyNote}</p>
+          </div>
+          <div className="nearby-official reveal">
+            <p>{c.boutique.official}</p>
+            <div>
+              {[["Gammertingen", "https://www.gammertingen.de/"], ["Laucherttal", "https://www.laucherttal.de/"], ["Schwäbische Alb", "https://www.schwaebischealb.de/"]].map(([name, url]) => (
+                <a key={url} href={url} target="_blank" rel="noopener noreferrer">{name}<ArrowUpRight aria-hidden /></a>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
   );
 }
-
