@@ -10,33 +10,401 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DatenschutzRouteImport } from './routes/datenschutz'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as GalerieRouteImport } from './routes/galerie'
+import { Route as ImpressumRouteImport } from './routes/impressum'
+import { Route as KontaktRouteImport } from './routes/kontakt'
+import { Route as LageRouteImport } from './routes/lage'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as VerfuegbarkeitRouteImport } from './routes/verfuegbarkeit'
+import { Route as ZimmerRouteImport } from './routes/zimmer'
+import { Route as EnIndexRouteImport } from './routes/en.index'
+import { Route as EnAvailabilityRouteImport } from './routes/en.availability'
+import { Route as EnContactRouteImport } from './routes/en.contact'
+import { Route as EnFaqRouteImport } from './routes/en.faq'
+import { Route as EnGalleryRouteImport } from './routes/en.gallery'
+import { Route as EnImprintRouteImport } from './routes/en.imprint'
+import { Route as EnLocationRouteImport } from './routes/en.location'
+import { Route as EnPrivacyRouteImport } from './routes/en.privacy'
+import { Route as EnRoomsRouteImport } from './routes/en.rooms'
+import { Route as RoIndexRouteImport } from './routes/ro.index'
+import { Route as RoCamereRouteImport } from './routes/ro.camere'
+import { Route as RoConfidentialitateRouteImport } from './routes/ro.confidentialitate'
+import { Route as RoContactRouteImport } from './routes/ro.contact'
+import { Route as RoDisponibilitateRouteImport } from './routes/ro.disponibilitate'
+import { Route as RoGalerieRouteImport } from './routes/ro.galerie'
+import { Route as RoInformatiiLegaleRouteImport } from './routes/ro.informatii-legale'
+import { Route as RoIntrebariRouteImport } from './routes/ro.intrebari'
+import { Route as RoLocatieRouteImport } from './routes/ro.locatie'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DatenschutzRoute = DatenschutzRouteImport.update({
+  id: '/datenschutz',
+  path: '/datenschutz',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GalerieRoute = GalerieRouteImport.update({
+  id: '/galerie',
+  path: '/galerie',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImpressumRoute = ImpressumRouteImport.update({
+  id: '/impressum',
+  path: '/impressum',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KontaktRoute = KontaktRouteImport.update({
+  id: '/kontakt',
+  path: '/kontakt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LageRoute = LageRouteImport.update({
+  id: '/lage',
+  path: '/lage',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VerfuegbarkeitRoute = VerfuegbarkeitRouteImport.update({
+  id: '/verfuegbarkeit',
+  path: '/verfuegbarkeit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ZimmerRoute = ZimmerRouteImport.update({
+  id: '/zimmer',
+  path: '/zimmer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnIndexRoute = EnIndexRouteImport.update({
+  id: '/en/',
+  path: '/en/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnAvailabilityRoute = EnAvailabilityRouteImport.update({
+  id: '/en/availability',
+  path: '/en/availability',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnContactRoute = EnContactRouteImport.update({
+  id: '/en/contact',
+  path: '/en/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnFaqRoute = EnFaqRouteImport.update({
+  id: '/en/faq',
+  path: '/en/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnGalleryRoute = EnGalleryRouteImport.update({
+  id: '/en/gallery',
+  path: '/en/gallery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnImprintRoute = EnImprintRouteImport.update({
+  id: '/en/imprint',
+  path: '/en/imprint',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnLocationRoute = EnLocationRouteImport.update({
+  id: '/en/location',
+  path: '/en/location',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnPrivacyRoute = EnPrivacyRouteImport.update({
+  id: '/en/privacy',
+  path: '/en/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnRoomsRoute = EnRoomsRouteImport.update({
+  id: '/en/rooms',
+  path: '/en/rooms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoIndexRoute = RoIndexRouteImport.update({
+  id: '/ro/',
+  path: '/ro/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoCamereRoute = RoCamereRouteImport.update({
+  id: '/ro/camere',
+  path: '/ro/camere',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoConfidentialitateRoute = RoConfidentialitateRouteImport.update({
+  id: '/ro/confidentialitate',
+  path: '/ro/confidentialitate',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoContactRoute = RoContactRouteImport.update({
+  id: '/ro/contact',
+  path: '/ro/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoDisponibilitateRoute = RoDisponibilitateRouteImport.update({
+  id: '/ro/disponibilitate',
+  path: '/ro/disponibilitate',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoGalerieRoute = RoGalerieRouteImport.update({
+  id: '/ro/galerie',
+  path: '/ro/galerie',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoInformatiiLegaleRoute = RoInformatiiLegaleRouteImport.update({
+  id: '/ro/informatii-legale',
+  path: '/ro/informatii-legale',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoIntrebariRoute = RoIntrebariRouteImport.update({
+  id: '/ro/intrebari',
+  path: '/ro/intrebari',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoLocatieRoute = RoLocatieRouteImport.update({
+  id: '/ro/locatie',
+  path: '/ro/locatie',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/datenschutz': typeof DatenschutzRoute
+  '/faq': typeof FaqRoute
+  '/galerie': typeof GalerieRoute
+  '/impressum': typeof ImpressumRoute
+  '/kontakt': typeof KontaktRoute
+  '/lage': typeof LageRoute
+  '/llms.txt': typeof LlmsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/verfuegbarkeit': typeof VerfuegbarkeitRoute
+  '/zimmer': typeof ZimmerRoute
+  '/en/availability': typeof EnAvailabilityRoute
+  '/en/contact': typeof EnContactRoute
+  '/en/faq': typeof EnFaqRoute
+  '/en/gallery': typeof EnGalleryRoute
+  '/en/imprint': typeof EnImprintRoute
+  '/en/location': typeof EnLocationRoute
+  '/en/privacy': typeof EnPrivacyRoute
+  '/en/rooms': typeof EnRoomsRoute
+  '/ro/camere': typeof RoCamereRoute
+  '/ro/confidentialitate': typeof RoConfidentialitateRoute
+  '/ro/contact': typeof RoContactRoute
+  '/ro/disponibilitate': typeof RoDisponibilitateRoute
+  '/ro/galerie': typeof RoGalerieRoute
+  '/ro/informatii-legale': typeof RoInformatiiLegaleRoute
+  '/ro/intrebari': typeof RoIntrebariRoute
+  '/ro/locatie': typeof RoLocatieRoute
+  '/en/': typeof EnIndexRoute
+  '/ro/': typeof RoIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/datenschutz': typeof DatenschutzRoute
+  '/faq': typeof FaqRoute
+  '/galerie': typeof GalerieRoute
+  '/impressum': typeof ImpressumRoute
+  '/kontakt': typeof KontaktRoute
+  '/lage': typeof LageRoute
+  '/llms.txt': typeof LlmsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/verfuegbarkeit': typeof VerfuegbarkeitRoute
+  '/zimmer': typeof ZimmerRoute
+  '/en/availability': typeof EnAvailabilityRoute
+  '/en/contact': typeof EnContactRoute
+  '/en/faq': typeof EnFaqRoute
+  '/en/gallery': typeof EnGalleryRoute
+  '/en/imprint': typeof EnImprintRoute
+  '/en/location': typeof EnLocationRoute
+  '/en/privacy': typeof EnPrivacyRoute
+  '/en/rooms': typeof EnRoomsRoute
+  '/ro/camere': typeof RoCamereRoute
+  '/ro/confidentialitate': typeof RoConfidentialitateRoute
+  '/ro/contact': typeof RoContactRoute
+  '/ro/disponibilitate': typeof RoDisponibilitateRoute
+  '/ro/galerie': typeof RoGalerieRoute
+  '/ro/informatii-legale': typeof RoInformatiiLegaleRoute
+  '/ro/intrebari': typeof RoIntrebariRoute
+  '/ro/locatie': typeof RoLocatieRoute
+  '/en': typeof EnIndexRoute
+  '/ro': typeof RoIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/datenschutz': typeof DatenschutzRoute
+  '/faq': typeof FaqRoute
+  '/galerie': typeof GalerieRoute
+  '/impressum': typeof ImpressumRoute
+  '/kontakt': typeof KontaktRoute
+  '/lage': typeof LageRoute
+  '/llms.txt': typeof LlmsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/verfuegbarkeit': typeof VerfuegbarkeitRoute
+  '/zimmer': typeof ZimmerRoute
+  '/en/availability': typeof EnAvailabilityRoute
+  '/en/contact': typeof EnContactRoute
+  '/en/faq': typeof EnFaqRoute
+  '/en/gallery': typeof EnGalleryRoute
+  '/en/imprint': typeof EnImprintRoute
+  '/en/location': typeof EnLocationRoute
+  '/en/privacy': typeof EnPrivacyRoute
+  '/en/rooms': typeof EnRoomsRoute
+  '/ro/camere': typeof RoCamereRoute
+  '/ro/confidentialitate': typeof RoConfidentialitateRoute
+  '/ro/contact': typeof RoContactRoute
+  '/ro/disponibilitate': typeof RoDisponibilitateRoute
+  '/ro/galerie': typeof RoGalerieRoute
+  '/ro/informatii-legale': typeof RoInformatiiLegaleRoute
+  '/ro/intrebari': typeof RoIntrebariRoute
+  '/ro/locatie': typeof RoLocatieRoute
+  '/en/': typeof EnIndexRoute
+  '/ro/': typeof RoIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/datenschutz'
+    | '/faq'
+    | '/galerie'
+    | '/impressum'
+    | '/kontakt'
+    | '/lage'
+    | '/llms.txt'
+    | '/sitemap.xml'
+    | '/verfuegbarkeit'
+    | '/zimmer'
+    | '/en/availability'
+    | '/en/contact'
+    | '/en/faq'
+    | '/en/gallery'
+    | '/en/imprint'
+    | '/en/location'
+    | '/en/privacy'
+    | '/en/rooms'
+    | '/ro/camere'
+    | '/ro/confidentialitate'
+    | '/ro/contact'
+    | '/ro/disponibilitate'
+    | '/ro/galerie'
+    | '/ro/informatii-legale'
+    | '/ro/intrebari'
+    | '/ro/locatie'
+    | '/en/'
+    | '/ro/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/datenschutz'
+    | '/faq'
+    | '/galerie'
+    | '/impressum'
+    | '/kontakt'
+    | '/lage'
+    | '/llms.txt'
+    | '/sitemap.xml'
+    | '/verfuegbarkeit'
+    | '/zimmer'
+    | '/en/availability'
+    | '/en/contact'
+    | '/en/faq'
+    | '/en/gallery'
+    | '/en/imprint'
+    | '/en/location'
+    | '/en/privacy'
+    | '/en/rooms'
+    | '/ro/camere'
+    | '/ro/confidentialitate'
+    | '/ro/contact'
+    | '/ro/disponibilitate'
+    | '/ro/galerie'
+    | '/ro/informatii-legale'
+    | '/ro/intrebari'
+    | '/ro/locatie'
+    | '/en'
+    | '/ro'
+  id:
+    | '__root__'
+    | '/'
+    | '/datenschutz'
+    | '/faq'
+    | '/galerie'
+    | '/impressum'
+    | '/kontakt'
+    | '/lage'
+    | '/llms.txt'
+    | '/sitemap.xml'
+    | '/verfuegbarkeit'
+    | '/zimmer'
+    | '/en/availability'
+    | '/en/contact'
+    | '/en/faq'
+    | '/en/gallery'
+    | '/en/imprint'
+    | '/en/location'
+    | '/en/privacy'
+    | '/en/rooms'
+    | '/ro/camere'
+    | '/ro/confidentialitate'
+    | '/ro/contact'
+    | '/ro/disponibilitate'
+    | '/ro/galerie'
+    | '/ro/informatii-legale'
+    | '/ro/intrebari'
+    | '/ro/locatie'
+    | '/en/'
+    | '/ro/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DatenschutzRoute: typeof DatenschutzRoute
+  FaqRoute: typeof FaqRoute
+  GalerieRoute: typeof GalerieRoute
+  ImpressumRoute: typeof ImpressumRoute
+  KontaktRoute: typeof KontaktRoute
+  LageRoute: typeof LageRoute
+  LlmsDottxtRoute: typeof LlmsDottxtRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  VerfuegbarkeitRoute: typeof VerfuegbarkeitRoute
+  ZimmerRoute: typeof ZimmerRoute
+  EnAvailabilityRoute: typeof EnAvailabilityRoute
+  EnContactRoute: typeof EnContactRoute
+  EnFaqRoute: typeof EnFaqRoute
+  EnGalleryRoute: typeof EnGalleryRoute
+  EnImprintRoute: typeof EnImprintRoute
+  EnLocationRoute: typeof EnLocationRoute
+  EnPrivacyRoute: typeof EnPrivacyRoute
+  EnRoomsRoute: typeof EnRoomsRoute
+  RoCamereRoute: typeof RoCamereRoute
+  RoConfidentialitateRoute: typeof RoConfidentialitateRoute
+  RoContactRoute: typeof RoContactRoute
+  RoDisponibilitateRoute: typeof RoDisponibilitateRoute
+  RoGalerieRoute: typeof RoGalerieRoute
+  RoInformatiiLegaleRoute: typeof RoInformatiiLegaleRoute
+  RoIntrebariRoute: typeof RoIntrebariRoute
+  RoLocatieRoute: typeof RoLocatieRoute
+  EnIndexRoute: typeof EnIndexRoute
+  RoIndexRoute: typeof RoIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +416,235 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/datenschutz': {
+      id: '/datenschutz'
+      path: '/datenschutz'
+      fullPath: '/datenschutz'
+      preLoaderRoute: typeof DatenschutzRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/galerie': {
+      id: '/galerie'
+      path: '/galerie'
+      fullPath: '/galerie'
+      preLoaderRoute: typeof GalerieRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/impressum': {
+      id: '/impressum'
+      path: '/impressum'
+      fullPath: '/impressum'
+      preLoaderRoute: typeof ImpressumRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kontakt': {
+      id: '/kontakt'
+      path: '/kontakt'
+      fullPath: '/kontakt'
+      preLoaderRoute: typeof KontaktRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lage': {
+      id: '/lage'
+      path: '/lage'
+      fullPath: '/lage'
+      preLoaderRoute: typeof LageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/verfuegbarkeit': {
+      id: '/verfuegbarkeit'
+      path: '/verfuegbarkeit'
+      fullPath: '/verfuegbarkeit'
+      preLoaderRoute: typeof VerfuegbarkeitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/zimmer': {
+      id: '/zimmer'
+      path: '/zimmer'
+      fullPath: '/zimmer'
+      preLoaderRoute: typeof ZimmerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/': {
+      id: '/en/'
+      path: '/en'
+      fullPath: '/en/'
+      preLoaderRoute: typeof EnIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/availability': {
+      id: '/en/availability'
+      path: '/en/availability'
+      fullPath: '/en/availability'
+      preLoaderRoute: typeof EnAvailabilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/contact': {
+      id: '/en/contact'
+      path: '/en/contact'
+      fullPath: '/en/contact'
+      preLoaderRoute: typeof EnContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/faq': {
+      id: '/en/faq'
+      path: '/en/faq'
+      fullPath: '/en/faq'
+      preLoaderRoute: typeof EnFaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/gallery': {
+      id: '/en/gallery'
+      path: '/en/gallery'
+      fullPath: '/en/gallery'
+      preLoaderRoute: typeof EnGalleryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/imprint': {
+      id: '/en/imprint'
+      path: '/en/imprint'
+      fullPath: '/en/imprint'
+      preLoaderRoute: typeof EnImprintRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/location': {
+      id: '/en/location'
+      path: '/en/location'
+      fullPath: '/en/location'
+      preLoaderRoute: typeof EnLocationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/privacy': {
+      id: '/en/privacy'
+      path: '/en/privacy'
+      fullPath: '/en/privacy'
+      preLoaderRoute: typeof EnPrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/rooms': {
+      id: '/en/rooms'
+      path: '/en/rooms'
+      fullPath: '/en/rooms'
+      preLoaderRoute: typeof EnRoomsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ro/': {
+      id: '/ro/'
+      path: '/ro'
+      fullPath: '/ro/'
+      preLoaderRoute: typeof RoIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ro/camere': {
+      id: '/ro/camere'
+      path: '/ro/camere'
+      fullPath: '/ro/camere'
+      preLoaderRoute: typeof RoCamereRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ro/confidentialitate': {
+      id: '/ro/confidentialitate'
+      path: '/ro/confidentialitate'
+      fullPath: '/ro/confidentialitate'
+      preLoaderRoute: typeof RoConfidentialitateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ro/contact': {
+      id: '/ro/contact'
+      path: '/ro/contact'
+      fullPath: '/ro/contact'
+      preLoaderRoute: typeof RoContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ro/disponibilitate': {
+      id: '/ro/disponibilitate'
+      path: '/ro/disponibilitate'
+      fullPath: '/ro/disponibilitate'
+      preLoaderRoute: typeof RoDisponibilitateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ro/galerie': {
+      id: '/ro/galerie'
+      path: '/ro/galerie'
+      fullPath: '/ro/galerie'
+      preLoaderRoute: typeof RoGalerieRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ro/informatii-legale': {
+      id: '/ro/informatii-legale'
+      path: '/ro/informatii-legale'
+      fullPath: '/ro/informatii-legale'
+      preLoaderRoute: typeof RoInformatiiLegaleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ro/intrebari': {
+      id: '/ro/intrebari'
+      path: '/ro/intrebari'
+      fullPath: '/ro/intrebari'
+      preLoaderRoute: typeof RoIntrebariRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ro/locatie': {
+      id: '/ro/locatie'
+      path: '/ro/locatie'
+      fullPath: '/ro/locatie'
+      preLoaderRoute: typeof RoLocatieRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DatenschutzRoute: DatenschutzRoute,
+  FaqRoute: FaqRoute,
+  GalerieRoute: GalerieRoute,
+  ImpressumRoute: ImpressumRoute,
+  KontaktRoute: KontaktRoute,
+  LageRoute: LageRoute,
+  LlmsDottxtRoute: LlmsDottxtRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
+  VerfuegbarkeitRoute: VerfuegbarkeitRoute,
+  ZimmerRoute: ZimmerRoute,
+  EnAvailabilityRoute: EnAvailabilityRoute,
+  EnContactRoute: EnContactRoute,
+  EnFaqRoute: EnFaqRoute,
+  EnGalleryRoute: EnGalleryRoute,
+  EnImprintRoute: EnImprintRoute,
+  EnLocationRoute: EnLocationRoute,
+  EnPrivacyRoute: EnPrivacyRoute,
+  EnRoomsRoute: EnRoomsRoute,
+  RoCamereRoute: RoCamereRoute,
+  RoConfidentialitateRoute: RoConfidentialitateRoute,
+  RoContactRoute: RoContactRoute,
+  RoDisponibilitateRoute: RoDisponibilitateRoute,
+  RoGalerieRoute: RoGalerieRoute,
+  RoInformatiiLegaleRoute: RoInformatiiLegaleRoute,
+  RoIntrebariRoute: RoIntrebariRoute,
+  RoLocatieRoute: RoLocatieRoute,
+  EnIndexRoute: EnIndexRoute,
+  RoIndexRoute: RoIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

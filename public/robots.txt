@@ -1,14 +1,26 @@
+# Carla Maria S Hause – all public pages may be crawled by search engines and AI search assistants.
+User-agent: *
+Allow: /
+
 User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
 Allow: /
 
 User-agent: Bingbot
 Allow: /
 
-User-agent: Twitterbot
+User-agent: OAI-SearchBot
 Allow: /
 
-User-agent: facebookexternalhit
+User-agent: ChatGPT-User
 Allow: /
 
-User-agent: *
+User-agent: GPTBot
 Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://carlamx.lovable.app/sitemap.xml
