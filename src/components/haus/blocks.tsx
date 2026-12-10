@@ -8,12 +8,21 @@ import { photo } from "@/lib/gallery";
 
 const ICONS: Record<string, LucideIcon> = { wifi: Wifi, kitchen: Utensils, sofa: Sofa, garden: Trees, grill: Flame, bed: Bed, nosmoke: CigaretteOff, parking: Car, laundry: Shirt, plane: Plane };
 
+/** Amenities bento: every 5th item is a dark feature tile (4-col pattern 2+1+1 / 1+1+2 / 1×4). */
 export function Amenities({ lang }: { lang: Lang }) {
   const c = COPY[lang].amenities;
-  return <div className="amenity-editorial">{c.items.map((a,i) => {
+  return <ul className="amen-grid">{c.items.map((a, i) => {
     const Icon = ICONS[a.icon] ?? Bed;
-    return <div key={a.title} className="amenity-item reveal"><Icon strokeWidth={1.4} aria-hidden /><div><h3>{a.title}</h3><p>{a.text}</p></div><span className="amenity-number" aria-hidden>{String(i+1).padStart(2,"0")}</span></div>;
-  })}</div>;
+    return (
+      <li key={a.title} className={`amen-card reveal${i % 5 === 0 ? " is-feature" : ""}`}>
+        <Icon className="amen-ghost" strokeWidth={0.8} aria-hidden />
+        <div className="amen-top"><span className="amen-icon"><Icon strokeWidth={1.4} aria-hidden /></span><span className="amen-num" aria-hidden>{String(i + 1).padStart(2, "0")}</span></div>
+        <h3>{a.title}</h3>
+        <p>{a.text}</p>
+        <span className="amen-line" aria-hidden />
+      </li>
+    );
+  })}</ul>;
 }
 
 export function HouseRules({ lang }: { lang: Lang }) {

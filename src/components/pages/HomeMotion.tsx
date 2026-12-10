@@ -77,7 +77,7 @@ export function HomeMotion({ children }: { children: ReactNode }) {
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
     const pointerLight = (event: PointerEvent) => {
       if (!finePointer.matches || preference.matches || !(event.target instanceof Element)) return;
-      const target = event.target.closest<HTMLElement>(".hospitality-hero, .amenity-item, .stay-editorial article, .editorial-photo, .booking-card, .booking-step, .booking-rule, .booking-visual, .stay-guide-card, .stay-guide-visual");
+      const target = event.target.closest<HTMLElement>(".hospitality-hero, .amen-card, .stay-editorial article, .editorial-photo, .booking-card, .booking-step, .booking-rule, .booking-visual, .stay-guide-card, .stay-guide-visual");
       if (!target) return;
       const bounds = target.getBoundingClientRect();
       const x = event.clientX - bounds.left;

@@ -119,61 +119,104 @@ export function StayExperience({ lang }: { lang: Lang }) {
 const GUIDE_ICONS = { bath: Bath, parking: Car, plane: Plane, family: Users, food: Utensils, receipt: ReceiptText };
 const GUIDE_PHOTOS = { bath: "bath-04", parking: "house-01", plane: "garden-07", family: "rooms-14", food: "kitchen-01", receipt: "lounge-13" };
 
-/** Interactive guest guide: every chapter is user-selected, never auto-rotated. */
+/** Guest guide stage: tablist rail + stacked panels (all text stays in the HTML); user-selected only, never auto-rotated. */
 export function StayGuide({ lang, children }: { lang: Lang; children?: ReactNode }) {
   const c = COPY[lang];
+  const g = c.stayGuide;
+  const cards = g.cards;
+  const n = cards.length;
   const [active, setActive] = useState(0);
-  const activeCard = c.stayGuide.cards[active] ?? c.stayGuide.cards[0]!;
-  const activeKey = activeCard.icon as keyof typeof GUIDE_ICONS;
-  const ActiveIcon = GUIDE_ICONS[activeKey] ?? Check;
+  const railRef = useRef<HTMLDivElement>(null);
+  const touchX = useRef<number | null>(null);
+  const select = (index: number, focus = false) => {
+    const k = (index + n) % n;
+    setActive(k);
+    const rail = railRef.current;
+    const tab = rail?.children[k] as HTMLElement | undefined;
+    if (!rail || !tab) return;
+    if (rail.scrollWidth > rail.clientWidth) {
+      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      rail.scrollTo({ left: tab.offsetLeft - (rail.clientWidth - tab.offsetWidth) / 2, behavior: calm ? "auto" : "smooth" });
+    }
+    if (focus) tab.focus({ preventScroll: true });
+  };
+  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    const to = e.key === "ArrowRight" ? active + 1 : e.key === "ArrowLeft" ? active - 1 : e.key === "Home" ? 0 : e.key === "End" ? n - 1 : null;
+    if (to === null) return;
+    e.preventDefault();
+    select(to, true);
+  };
+  const [titleA, titleB] = g.title.split("\n");
   return (
     <section id="reiseinfo" className="stay-guide-stage editorial-section relative isolate overflow-hidden">
       <div aria-hidden className="stay-guide-ambient"><span /><span /><span /></div>
       <div className="container-page">
-        <div className="reveal"><SectionHead label={c.stayGuide.label} title={c.stayGuide.title} center><p>{c.stayGuide.intro}</p></SectionHead></div>
-        <div className="stay-guide-shell mt-12">
-          <div className="stay-guide-visual reveal">
+        <div className="reveal mx-auto max-w-2xl text-center">
+          <p className="eyebrow mx-auto">{g.label}</p>
+          <h2 className="editorial-title mt-5">{titleA}{titleB && <> <em className="text-accent">{titleB}</em></>}</h2>
+          <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">{g.intro}</p>
+        </div>
+        <div className="stay-guide-shell reveal mt-12">
+          <span aria-hidden className="stay-guide-foil" />
+          <div className="stay-guide-visual"
+            onTouchStart={e => { touchX.current = e.touches[0]?.clientX ?? null; }}
+            onTouchEnd={e => { const x = e.changedTouches[0]?.clientX; if (touchX.current !== null && x !== undefined && Math.abs(x - touchX.current) > 40) select(active + (x < touchX.current ? 1 : -1)); touchX.current = null; }}>
             <div className="stay-guide-visual-photo photo-depth" data-speed="0.45">
-              <Photo key={activeKey} img={photo(GUIDE_PHOTOS[activeKey] ?? "house-01")} alt={activeCard.title} sizes="(min-width: 1024px) 44vw, 100vw" className="stay-guide-photo-enter" />
+              {cards.map((card, i) => (
+                <div key={card.icon} className="stay-guide-layer" data-on={i === active ? "true" : "false"} aria-hidden={i !== active}>
+                  <Photo img={photo(GUIDE_PHOTOS[card.icon as keyof typeof GUIDE_PHOTOS] ?? "house-01")} alt={card.title} sizes="(min-width: 1024px) 44vw, 100vw" />
+                </div>
+              ))}
             </div>
             <div aria-hidden className="stay-guide-visual-shade" />
             <div aria-hidden className="stay-guide-scan" />
             <div className="stay-guide-visual-top">
               <span>Carla Maria S Hause</span>
-              <span className="stay-guide-counter">0{active + 1} <i>/</i> 0{c.stayGuide.cards.length}</span>
+              <span className="stay-guide-counter"><b key={active}>0{active + 1}</b> <i>/</i> 0{n}</span>
             </div>
-            <div aria-hidden className="stay-guide-hero-icon" key={`icon-${activeKey}`}>
-              <span className="stay-guide-icon-orbit" /><span className="stay-guide-icon-orbit" />
-              <span className="stay-guide-icon-core"><ActiveIcon strokeWidth={1.25} /></span>
-            </div>
-            <div className="stay-guide-visual-copy" key={`copy-${activeKey}`} aria-live="polite">
-              <p>{c.stayGuide.photoNote}</p>
-              <h3>{activeCard.title}</h3>
-              <div className="stay-guide-progress" aria-hidden><span style={{ width: `${((active + 1) / c.stayGuide.cards.length) * 100}%` }} /></div>
+            <div className="stay-guide-visual-copy">
+              <p>{g.photoNote}</p>
+              <div className="stay-guide-progress" aria-hidden>{cards.map((card, i) => <span key={card.icon} data-done={i <= active ? "true" : "false"} />)}</div>
             </div>
           </div>
-          <div className="stay-guide-list" role="group" aria-label={c.stayGuide.label}>
-            {c.stayGuide.cards.map((card, i) => {
-              const key = card.icon as keyof typeof GUIDE_ICONS;
-              const Icon = GUIDE_ICONS[key] ?? Check;
+
+          <div className="stay-guide-panels">
+            <div className="stay-guide-panels-top">
+              <span className="stay-guide-kicker">Booking.com · 0{active + 1}/0{n}</span>
+              <div className="flex gap-2">
+                <button type="button" className="si-arrow" aria-label={g.prev} onClick={() => select(active - 1)}><ArrowLeft className="size-4" /></button>
+                <button type="button" className="si-arrow" aria-label={g.next} onClick={() => select(active + 1)}><ArrowRight className="size-4" /></button>
+              </div>
+            </div>
+            <div className="stay-guide-panel-stack">
+              {cards.map((card, i) => {
+                const Icon = GUIDE_ICONS[card.icon as keyof typeof GUIDE_ICONS] ?? Check;
+                return (
+                  <div key={card.icon} role="tabpanel" id={`guide-panel-${i}`} aria-labelledby={`guide-tab-${i}`} className="stay-guide-panel" data-on={i === active ? "true" : "false"}>
+                    <span aria-hidden className="stay-guide-ghost">0{i + 1}</span>
+                    <span aria-hidden className="stay-guide-panel-icon"><Icon strokeWidth={1.4} /></span>
+                    <h3>{card.title}</h3>
+                    <p>{card.text}</p>
+                  </div>
+                );
+              })}
+            </div>
+            <div className="stay-guide-panel-foot">
+              <BookingLink lang={lang} variant="light">{c.cta.bookingCom}</BookingLink>
+            </div>
+          </div>
+
+          <div ref={railRef} className="stay-guide-list" role="tablist" aria-label={g.label} onKeyDown={onKey}>
+            {cards.map((card, i) => {
+              const Icon = GUIDE_ICONS[card.icon as keyof typeof GUIDE_ICONS] ?? Check;
               return (
-                <button
-                  key={card.icon}
-                  type="button"
-                  className="stay-guide-card reveal"
-                  data-active={i === active ? "true" : "false"}
-                  aria-pressed={i === active}
-                  onClick={() => setActive(i)}
-                  onFocus={() => setActive(i)}
-                  onPointerEnter={() => setActive(i)}
-                >
+                <button key={card.icon} type="button" role="tab" id={`guide-tab-${i}`} aria-selected={i === active} aria-controls={`guide-panel-${i}`} tabIndex={i === active ? 0 : -1}
+                  className="stay-guide-card" data-active={i === active ? "true" : "false"} onClick={() => select(i)}>
                   <span className="stay-guide-card-top">
-                    <span className="stay-guide-card-icon"><Icon strokeWidth={1.5} /></span>
                     <span className="stay-guide-card-number">0{i + 1}</span>
+                    <span className="stay-guide-card-icon"><Icon strokeWidth={1.5} /></span>
                   </span>
                   <span className="stay-guide-card-title">{card.title}</span>
-                  <span className="stay-guide-card-text">{card.text}</span>
-                  <span className="stay-guide-card-arrow" aria-hidden><ArrowUpRight /></span>
                 </button>
               );
             })}

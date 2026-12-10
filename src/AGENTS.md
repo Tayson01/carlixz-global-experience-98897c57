@@ -5,3 +5,5 @@
 - AboutStage: fanned photo stack beside a signature bento (foil-edged dark story card, stat tiles with score ring and clock dials, address key-card); colours only from tokens (--forest, --gold, --accent); its in-view effects hang off data-live on .about-bento, and SSR shows final values.
 - StayExperience.tsx holds the homepage photo explorer and information sections; its photo selection is user-directed and does not simulate booking availability.
 - #erleben `si-*` editorial space index: one active space, CSS clip-path photo reveal and grid-rows accordion, no timers or rotation, off under reduced motion.
+- #reiseinfo `stay-guide-*` stage: dark forest shell with photo layers, a tablist rail and stacked tabpanels sharing one grid cell, so every chapter text stays in the prerendered HTML and the height never jumps; selection is click/keys/swipe only.
+- Amenities render as the `amen-*` bento (shared by home and rooms page); items at index 0 and 5 are the dark feature tiles, so keep item order identical across languages.

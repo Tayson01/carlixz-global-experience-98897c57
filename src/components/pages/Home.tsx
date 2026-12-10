@@ -59,7 +59,13 @@ export function HomePage({ lang }: { lang: Lang }) {
         <StayExperience lang={lang} />
 
         <StayGuide lang={lang}>
-          <div id="ausstattung" className="mt-16 border-t pt-12"><div className="reveal mb-10 max-w-2xl"><p className="eyebrow">{c.amenities.label}</p><h3 className="mt-3 font-serif text-3xl sm:text-4xl">{c.amenities.title}</h3></div><Amenities lang={lang} /></div>
+          <div id="ausstattung" className="amen-block">
+            <div className="amen-head reveal">
+              <div><p className="eyebrow">{c.amenities.label}</p><h3 className="amen-title">{c.amenities.title.split(" ").slice(0, -2).join(" ")} <em>{c.amenities.title.split(" ").slice(-2).join(" ")}</em></h3></div>
+              <p className="amen-count" aria-hidden><b>{c.amenities.items.length}</b><span>{c.amenities.label}</span></p>
+            </div>
+            <Amenities lang={lang} />
+          </div>
         </StayGuide>
         <NearbyPlaces lang={lang} />
         <BookingBand lang={lang} />

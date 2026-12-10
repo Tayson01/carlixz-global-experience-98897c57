@@ -118,7 +118,7 @@ const de = {
     ],
     nearbyNote: "Entfernungen aus dem Booking.com-Eintrag. Die Messmethode ist nicht bestätigt; dies sind keine zugesicherten Straßenstrecken oder Gehzeiten.",
     activities: "Wandern · Radfahren · Skifahren",
-    photoNote: "Echte Einblicke. Echte Vorfreude.",
+    photoNote: "Echte Einblicke. Echte Vorfreude.", prev: "Vorheriges Thema", next: "Nächstes Thema",
   },
   facts: [
     { value: String(P.rooms), label: "renovierte Zimmer" },
@@ -490,7 +490,7 @@ const en: Copy = {
     ],
     nearbyNote: "Distances from Booking.com. The measurement method is unconfirmed; these are not guaranteed road distances or walking times.",
     activities: "Hiking · Cycling · Skiing",
-    photoNote: "Real spaces. Something to look forward to.",
+    photoNote: "Real spaces. Something to look forward to.", prev: "Previous topic", next: "Next topic",
   },
   facts: [
     { value: String(P.rooms), label: "renovated rooms" },
@@ -847,7 +847,7 @@ const ro: Copy = {
       { title: "Găsește camera potrivită", text: "Compară opțiunile disponibile, prețurile și condițiile de anulare direct pe Booking.com." },
       { title: "Anunță sosirea", text: "Trimite ora estimată a sosirii prin mesajele Booking.com." },
     ],
-    nearbyNote: "Distanțe preluate din Booking.com. Metoda de măsurare nu este confirmată; nu sunt trasee rutiere sau timpi de mers garantați.", activities: "Drumeții · Ciclism · Schi", photoNote: "Spații reale. Un sejur pe care abia îl aștepți.",
+    nearbyNote: "Distanțe preluate din Booking.com. Metoda de măsurare nu este confirmată; nu sunt trasee rutiere sau timpi de mers garantați.", activities: "Drumeții · Ciclism · Schi", photoNote: "Spații reale. Un sejur pe care abia îl aștepți.", prev: "Subiectul anterior", next: "Subiectul următor",
   },
   facts: [{ value: String(P.rooms), label: "camere renovate" }, { value: "9,1", label: "nota cuplurilor · Booking.com" }, { value: "Wi-Fi", label: "gratuit · 23 Mbps" }, { value: P.checkInFrom, label: "sosire de la" }],
   about: { label: "Despre noi", title: "O pensiune în care te simți binevenit", text: ["Carla Maria S Hause oferă cazare în Gammertingen, în frumoasa vale Lauchert din Jura Șvabă.", "Fie că vii pentru un weekend în natură, o vizită în familie sau o călătorie de serviciu, găsești camere renovate, o bucătărie comună bine echipată, un lounge comun și o grădină cu terasă pentru seri relaxate."] },
