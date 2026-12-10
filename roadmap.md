@@ -17,7 +17,7 @@ Open, waiting on the owner:
 - [x] Butoane de rezervare unice (sigiliu cu cheie în loc de „B.”)
 
 - [ ] Sincronizare calendar cu Booking.com: așteaptă linkul iCal din Extranet (de pus în BOOKING_ICAL_URLS din src/lib/site.ts)
-- [x] Connect Firecrawl in this project (imported from GitHub)
+- [ ] Connect Firecrawl in this project (imported from GitHub) — waits on the owner; live Booking.com rooms stay empty until then
 - [x] Live Booking.com rooms and prices on availability page
 - [x] Replace the generic Romanian hero slogan with a distinctive Carla Maria S Hause brand signature and verify it on mobile
 - [x] Show only the Carla Maria S Hause name in the Romanian hero with a premium animated signature treatment

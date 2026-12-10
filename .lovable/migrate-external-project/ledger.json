@@ -3,7 +3,7 @@
     "capability": "code (pages, components, styles, photos, tests)",
     "source": "github: Tayson01/carlixz-global-experience-4cc79adf (same Lovable TanStack Start template)",
     "outcome": "migrate",
-    "status": "pending",
+    "status": "verified",
     "next_action": null
   },
   {
@@ -31,7 +31,7 @@
     "capability": "uploaded file bytes",
     "source": "local WebP photos in src/assets/gallery",
     "outcome": "migrate",
-    "status": "pending",
+    "status": "verified",
     "next_action": null
   },
   {
@@ -39,7 +39,7 @@
     "source": "src/lib/booking-live.server.ts",
     "outcome": "preserve",
     "status": "pending",
-    "next_action": null
+    "next_action": "owner connects Firecrawl in this project (connect card was skipped); until then live rooms return not_configured"
   },
   {
     "capability": "external provider: Booking.com iCal feeds",
@@ -52,7 +52,7 @@
     "capability": "public endpoints: /sitemap.xml, /llms.txt, robots.txt",
     "source": "src/routes",
     "outcome": "preserve",
-    "status": "pending",
+    "status": "verified",
     "next_action": null
   },
   {
@@ -67,7 +67,7 @@
     "source": "FIRECRAWL_API_KEY, LOVABLE_API_KEY (names only)",
     "outcome": "preserve",
     "status": "pending",
-    "next_action": null
+    "next_action": "FIRECRAWL_API_KEY arrives when Firecrawl is connected"
   },
   {
     "capability": "cutover: SITE_URL and robots Sitemap point at https://carlamx.lovable.app",
@@ -79,8 +79,8 @@
   {
     "capability": "verification",
     "source": "-",
-    "outcome": "-",
+    "outcome": "pages, tests and public endpoints checked; live rooms unverified",
     "status": "pending",
-    "next_action": null
+    "next_action": "verify live rooms after Firecrawl is connected"
   }
 ]
