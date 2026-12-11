@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowUpRight, Baby, Bed, BedSingle, CalendarDays, Info, KeyRound, LogIn, LogOut, Moon, PawPrint, Car, CigaretteOff, Clock, Flame, MapPin, MessageCircle, Navigation, Plane, ShieldCheck, Shirt, Sofa, Trees, Utensils, Wifi, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, Baby, Bed, BedSingle, CalendarDays, Check, Info, KeyRound, LogIn, LogOut, Moon, PawPrint, Car, CigaretteOff, Clock, Flame, MapPin, MessageCircle, Navigation, Plane, ShieldCheck, Shirt, Sofa, Trees, Utensils, Wifi, X, type LucideIcon } from "lucide-react";
 import { COPY } from "@/lib/content";
 import type { Lang } from "@/lib/i18n";
 import { BOOKING_REVIEW, BOOKING_URL, FULL_ADDRESS, MAP_EMBED_URL, MAPS_URL, OWNER, PROPERTY } from "@/lib/site";
@@ -106,8 +106,11 @@ export function ContactDetails({ lang }: { lang: Lang }) {
 }
 
 const RULE_ICONS: LucideIcon[] = [LogIn, LogOut, Moon, PawPrint, CigaretteOff, Baby, BedSingle];
+/** Allowed / not allowed badge per rule index (same order as booking.rules in content.ts); null = no badge. */
+const RULE_OK: (boolean | null)[] = [null, null, null, false, false, true, false];
 const STEP_ICONS: LucideIcon[] = [CalendarDays, ShieldCheck, MessageCircle];
 
+/** Booking stage as a stay pass: split heading, step timeline, dark ticket with arrival/departure route and a photo stub. */
 export function BookingBand({ lang }: { lang: Lang }) {
   const c = COPY[lang].booking;
   const cta = COPY[lang].cta;
@@ -118,36 +121,76 @@ export function BookingBand({ lang }: { lang: Lang }) {
       <div aria-hidden className="booking-glow -z-10" />
       <div aria-hidden className="booking-ambient"><span className="booking-orbit booking-orbit-one" /><span className="booking-orbit booking-orbit-two" /><span className="booking-beam" /></div>
       <div className="container-page">
-        <div className="reveal mx-auto max-w-2xl text-center">
-          <p className="eyebrow mx-auto">{c.label}</p>
-          <h2 className="editorial-title mt-5">{c.title}</h2>
-          <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">{c.text}</p>
-          <p className="booking-status mx-auto mt-6"><span aria-hidden />Booking.com · {score} / 10 · {BOOKING_REVIEW.count} {COPY[lang].boutique.reviewCount}</p>
+        <div className="pass-head reveal">
+          <div className="min-w-0">
+            <p className="eyebrow">{c.label}</p>
+            <h2 className="editorial-title mt-5">{c.title}</h2>
+          </div>
+          <div className="pass-head-side">
+            <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">{c.text}</p>
+            <p className="booking-status mt-5"><span aria-hidden />Booking.com · {score} / 10 · {BOOKING_REVIEW.count} {COPY[lang].boutique.reviewCount}</p>
+          </div>
         </div>
 
-        <p className="booking-steps-label mt-11">{c.stepsLabel}</p>
-        <ol className="booking-steps mt-4 grid gap-3 sm:grid-cols-3">
-          {c.steps.map((st, i) => {
-            const Icon = STEP_ICONS[i] ?? CalendarDays;
-            return (
-              <li key={st.title} className="booking-step reveal">
-                <div className="booking-step-top"><span className="booking-step-num">{String(i + 1).padStart(2, "0")}</span><span className="booking-step-icon"><Icon className="size-[18px]" strokeWidth={1.6} aria-hidden /></span></div>
-                <p className="mt-5 font-serif text-[1.45rem] leading-tight">{st.title}</p>
-                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{st.text}</p>
-              </li>
-            );
-          })}
-        </ol>
+        <div className="pass-steps-wrap">
+          <p className="pass-steps-label">{c.stepsLabel}</p>
+          <ol className="pass-steps">
+            {c.steps.map((st, i) => {
+              const Icon = STEP_ICONS[i] ?? CalendarDays;
+              return (
+                <li key={st.title} className="pass-step reveal">
+                  <span className="pass-step-dot"><Icon className="size-[18px]" strokeWidth={1.6} aria-hidden /></span>
+                  <span className="pass-step-num font-serif" aria-hidden>{String(i + 1).padStart(2, "0")}</span>
+                  <p className="font-serif text-[1.6rem] leading-tight">{st.title}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{st.text}</p>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
 
-        <div className="booking-layout mt-5 grid gap-5 lg:grid-cols-2">
-          <div className="booking-visual reveal">
-            <div aria-hidden className="booking-visual-photo absolute inset-0 -z-20"><Photo img={photo("rooms-05")} alt="" sizes="(min-width: 1024px) 45vw, 100vw" className="booking-photo" /></div>
-            <div aria-hidden className="booking-visual-shade absolute inset-0 -z-10" />
-            <div className="booking-visual-top">
-              <div><p>{PROPERTY.name}</p><p>{PROPERTY.city} · Schwäbische Alb</p></div>
+        <div className="pass reveal">
+          <div className="pass-main">
+            <div className="pass-main-top">
+              <p className="font-serif">{c.rulesTitle}</p>
+              <span><Clock className="size-3.5" strokeWidth={1.6} aria-hidden />{PROPERTY.name}</span>
+            </div>
+            <div className="pass-route">
+              <div className="min-w-0">
+                <p className="pass-route-label"><LogIn className="size-3.5" aria-hidden />{inR?.label}</p>
+                <p className="pass-time font-serif" aria-hidden>{PROPERTY.checkInFrom}</p>
+                <p className="pass-route-value">{inR?.value}</p>
+              </div>
+              <div className="pass-route-line" aria-hidden><span /><i><Moon className="size-4" strokeWidth={1.6} /></i><span /></div>
+              <div className="min-w-0 text-right">
+                <p className="pass-route-label justify-end"><LogOut className="size-3.5" aria-hidden />{outR?.label}</p>
+                <p className="pass-time font-serif" aria-hidden>{PROPERTY.checkOutUntil}</p>
+                <p className="pass-route-value">{outR?.value}</p>
+              </div>
+            </div>
+            <dl className="pass-rules">
+              {rest.map((r, i) => {
+                const Icon = RULE_ICONS[i + 2] ?? Clock;
+                const ok = RULE_OK[i + 2] ?? null;
+                return (
+                  <div key={r.label} className="pass-rule">
+                    <span className="pass-rule-icon"><Icon className="size-4" strokeWidth={1.6} aria-hidden /></span>
+                    <div className="min-w-0"><dt>{r.label}</dt><dd>{r.value}</dd></div>
+                    {ok !== null && <span aria-hidden className={`pass-rule-badge${ok ? " is-ok" : ""}`}>{ok ? <Check className="size-3" strokeWidth={2.4} /> : <X className="size-3" strokeWidth={2.4} />}</span>}
+                  </div>
+                );
+              })}
+            </dl>
+            <div className="pass-note"><Info className="mt-0.5 size-4 shrink-0" aria-hidden /><p>{c.note}</p></div>
+          </div>
+
+          <div className="pass-stub">
+            <div aria-hidden className="pass-stub-photo"><Photo img={photo("rooms-05")} alt="" sizes="(min-width: 1024px) 40vw, 100vw" className="booking-photo" /><div className="pass-stub-shade" /></div>
+            <div className="pass-stub-top">
+              <div className="min-w-0"><p>{PROPERTY.name}</p><p>{PROPERTY.city} · Schwäbische Alb</p></div>
               <span className="booking-visual-key"><KeyRound className="size-5" strokeWidth={1.5} aria-hidden /></span>
             </div>
-            <div className="booking-visual-body">
+            <div className="pass-stub-body">
               <div className="booking-score">
                 <div className="booking-score-dial">
                   <svg aria-hidden viewBox="0 0 100 100">
@@ -162,36 +205,9 @@ export function BookingBand({ lang }: { lang: Lang }) {
                   <span className="booking-score-caption">{COPY[lang].boutique.reviews}</span>
                 </div>
               </div>
-              <div className="booking-actions mt-8 flex flex-wrap gap-3"><BookingLink lang={lang} variant="light">{cta.availability}<ArrowUpRight className="size-4" /></BookingLink><BookingLink lang={lang} variant="ghost-light">{cta.bookingCom}</BookingLink></div>
+              <div className="pass-actions"><BookingLink lang={lang} variant="light">{cta.availability}<ArrowUpRight className="size-4" /></BookingLink><BookingLink lang={lang} variant="ghost-light">{cta.bookingCom}</BookingLink></div>
+              <div aria-hidden className="pass-barcode" />
             </div>
-          </div>
-
-          <div className="reveal booking-card min-w-0 p-5 sm:p-7">
-            <div aria-hidden className="booking-card-shine" />
-            <div className="booking-card-heading">
-              <div><p>{c.rulesTitle}</p><p>{inR?.label} · {outR?.label}</p></div>
-              <span className="booking-card-key"><Clock className="size-5" strokeWidth={1.5} aria-hidden /></span>
-            </div>
-            <div className="booking-ticket">
-              {[inR, outR].map((r, i) => r && (
-                <div key={r.label} className="min-w-0 p-5 sm:p-6">
-                  <p className="flex items-center gap-2 text-[.65rem] uppercase tracking-[.2em] text-muted-foreground">{i === 0 ? <LogIn className="size-3.5 text-accent" /> : <LogOut className="size-3.5 text-accent" />}{r.label}</p>
-                  <p className="mt-3 font-serif text-2xl leading-tight sm:text-3xl">{r.value}</p>
-                </div>
-              ))}
-            </div>
-            <dl className="mt-5 grid gap-2.5 sm:grid-cols-2">
-              {rest.map((r, i) => {
-                const Icon = RULE_ICONS[i + 2] ?? Clock;
-                return (
-                  <div key={r.label} className="booking-rule">
-                    <span className="booking-rule-icon"><Icon className="size-4" strokeWidth={1.6} /></span>
-                    <div className="min-w-0"><dt className="text-xs text-muted-foreground">{r.label}</dt><dd className="text-sm font-medium">{r.value}</dd></div>
-                  </div>
-                );
-              })}
-            </dl>
-            <div className="booking-note mt-5"><Info className="mt-0.5 size-4 shrink-0 text-accent" /><p className="text-xs leading-relaxed text-muted-foreground">{c.note}</p></div>
           </div>
         </div>
       </div>

@@ -1855,3 +1855,74 @@
   .nearby-row dd { font-size: 1.7rem; }
   .nearby-official { padding: 1rem 1.1rem; border-radius: 1.25rem; }
 }
+
+/* Booking stay pass: split heading, step timeline, dark ticket (arrival → departure route, rules) with a perforated photo stub. */
+.pass-head { display: grid; gap: 1.75rem; align-items: end; }
+.pass-head-side { max-width: 34rem; }
+.pass-steps-wrap { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.pass-steps-label { font-size: .62rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--muted-foreground); }
+.pass-steps { position: relative; display: grid; gap: 2rem; margin-top: 1.5rem; }
+.pass-steps::before { content: ""; position: absolute; left: 1.5rem; top: 0; bottom: 3.5rem; width: 1px; background: linear-gradient(180deg, color-mix(in oklab, var(--accent) 55%, transparent), color-mix(in oklab, var(--accent) 8%, transparent)); }
+.pass-step { position: relative; padding-left: 4.5rem; }
+.pass-step-dot { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; color: var(--primary-foreground); background: var(--primary); box-shadow: 0 0 0 6px var(--background), 0 14px 26px -16px var(--primary); transition: transform .5s var(--motion-ease), background .35s; }
+.pass-step-num { position: absolute; right: 0; top: -1.1rem; font-size: 4.5rem; font-style: italic; line-height: 1; color: color-mix(in oklab, var(--accent) 16%, transparent); pointer-events: none; }
+.pass-step > p { position: relative; }
+.pass { position: relative; display: grid; margin-top: clamp(2.5rem, 5vw, 4rem); border-radius: 1.75rem; overflow: hidden; background: var(--primary); color: var(--primary-foreground); box-shadow: 0 50px 90px -55px var(--overlay); }
+.pass-main { position: relative; isolation: isolate; min-width: 0; padding: clamp(1.4rem, 3.2vw, 2.75rem); background: radial-gradient(36rem 22rem at 0% 0%, color-mix(in oklab, var(--sand) 13%, transparent), transparent 70%), radial-gradient(30rem 20rem at 100% 100%, color-mix(in oklab, var(--overlay) 45%, transparent), transparent 75%); }
+.pass-main-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; padding-bottom: 1.25rem; border-bottom: 1px solid color-mix(in oklab, var(--primary-foreground) 16%, transparent); }
+.pass-main-top p { font-size: 1.7rem; line-height: 1.1; }
+.pass-main-top span { display: inline-flex; align-items: center; gap: .5rem; font-size: .6rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: color-mix(in oklab, var(--primary-foreground) 68%, transparent); }
+.pass-route { display: grid; grid-template-columns: minmax(0,auto) minmax(2rem,1fr) minmax(0,auto); align-items: center; gap: clamp(.75rem, 2.5vw, 2rem); margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+.pass-route-label { display: flex; align-items: center; gap: .5rem; font-size: .62rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--sand); }
+.pass-time { margin-top: .4rem; font-size: clamp(3rem, 7.2vw, 6rem); line-height: .95; letter-spacing: -.03em; font-variant-numeric: lining-nums tabular-nums; }
+.pass-route-value { margin-top: .5rem; font-size: .8rem; color: color-mix(in oklab, var(--primary-foreground) 72%, transparent); }
+.pass-route-line { display: flex; align-items: center; gap: .6rem; min-width: 0; }
+.pass-route-line span { flex: 1; height: 0; border-top: 1.5px dashed color-mix(in oklab, var(--sand) 55%, transparent); transform-origin: left; }
+.pass-route-line span:last-child { transform-origin: right; }
+.pass-route-line i { display: grid; place-items: center; flex-shrink: 0; width: 2.4rem; height: 2.4rem; border-radius: 50%; color: var(--primary); background: var(--sand); box-shadow: 0 0 0 6px color-mix(in oklab, var(--sand) 16%, transparent); }
+.pass-rules { display: grid; gap: .6rem; margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+.pass-rule { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: .85rem; padding: .8rem .9rem; border-radius: 1rem; border: 1px solid color-mix(in oklab, var(--primary-foreground) 14%, transparent); background: color-mix(in oklab, var(--primary-foreground) 6%, transparent); transition: transform .45s var(--motion-ease), border-color .35s, background .35s; }
+.pass-rule-icon { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: .75rem; color: var(--sand); background: color-mix(in oklab, var(--primary-foreground) 9%, transparent); }
+.pass-rule dt { font-size: .68rem; letter-spacing: .04em; color: color-mix(in oklab, var(--primary-foreground) 62%, transparent); }
+.pass-rule dd { margin-top: .1rem; font-size: .9rem; font-weight: 600; line-height: 1.3; }
+.pass-rule-badge { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; color: color-mix(in oklab, var(--primary-foreground) 75%, transparent); border: 1px solid color-mix(in oklab, var(--primary-foreground) 30%, transparent); }
+.pass-rule-badge.is-ok { color: var(--primary); background: var(--sand); border-color: var(--sand); }
+.pass-note { display: flex; gap: .75rem; margin-top: 1.1rem; padding: 1rem 1.1rem; border-radius: 1rem; border: 1px dashed color-mix(in oklab, var(--sand) 40%, transparent); color: var(--sand); }
+.pass-note p { font-size: .78rem; line-height: 1.65; color: color-mix(in oklab, var(--primary-foreground) 78%, transparent); }
+.pass-stub { position: relative; isolation: isolate; display: flex; min-width: 0; min-height: 30rem; flex-direction: column; justify-content: space-between; gap: 2rem; padding: clamp(1.4rem, 2.6vw, 2.25rem); border-top: 2px dashed color-mix(in oklab, var(--background) 60%, transparent); }
+.pass-stub::before, .pass-stub::after { content: ""; position: absolute; z-index: 2; top: -1rem; width: 2rem; height: 2rem; border-radius: 50%; background: var(--background); }
+.pass-stub::before { left: -1rem; }
+.pass-stub::after { right: -1rem; }
+.pass-stub-photo { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.pass-stub-shade { position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in oklab, var(--overlay) 62%, transparent) 0%, color-mix(in oklab, var(--overlay) 12%, transparent) 38%, color-mix(in oklab, var(--overlay) 90%, transparent) 100%); }
+.pass-stub-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.pass-stub-top p:first-child { font-family: var(--font-serif); font-size: 1.6rem; line-height: 1.1; text-shadow: 0 2px 18px var(--overlay); }
+.pass-stub-top p:last-child { margin-top: .4rem; font-size: .58rem; font-weight: 600; letter-spacing: .17em; text-transform: uppercase; color: color-mix(in oklab, var(--primary-foreground) 74%, transparent); }
+.pass-actions { display: grid; gap: .7rem; margin-top: 1.75rem; }
+.pass-actions a { width: 100%; justify-content: center; }
+.pass-barcode { height: 1.6rem; margin-top: 1.4rem; opacity: .55; background: repeating-linear-gradient(90deg, var(--primary-foreground) 0 2px, transparent 2px 5px, var(--primary-foreground) 5px 6px, transparent 6px 11px, var(--primary-foreground) 11px 14px, transparent 14px 17px); mask-image: linear-gradient(90deg, #000 60%, transparent); }
+@keyframes pass-line-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (min-width: 640px) {
+  .pass-rules { grid-template-columns: 1fr 1fr; }
+  .pass-rule:first-child { grid-column: 1 / -1; }
+}
+@media (min-width: 768px) {
+  .pass-steps { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 2.5rem; }
+  .pass-steps::before { left: 0; right: 0; top: 1.5rem; bottom: auto; width: auto; height: 1px; background: linear-gradient(90deg, color-mix(in oklab, var(--accent) 55%, transparent), color-mix(in oklab, var(--accent) 8%, transparent)); }
+  .pass-step { padding: 4.25rem 0 0; }
+  .pass-step-num { top: 2.4rem; font-size: 5.5rem; }
+}
+@media (min-width: 1024px) {
+  .pass-head { grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap: 4rem; }
+  .pass-head-side { justify-self: end; }
+  .pass { grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); }
+  .pass-stub { border-top: 0; border-left: 2px dashed color-mix(in oklab, var(--background) 60%, transparent); }
+  .pass-stub::after { top: auto; right: auto; bottom: -1rem; left: -1rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .booking-stage.is-in .pass-route-line span { animation: pass-line-draw 1.4s .25s var(--motion-ease) both; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .pass-step:hover .pass-step-dot { transform: translateY(-4px) rotate(-8deg); background: var(--accent); }
+  .pass-rule:hover { transform: translateY(-2px); border-color: color-mix(in oklab, var(--sand) 50%, transparent); background: color-mix(in oklab, var(--primary-foreground) 10%, transparent); }
+}
